@@ -1,5 +1,14 @@
 # FedMed AI — Privacy-Preserving Generative AI for Early Cancer Detection
 
+> **In one minute:** A frontend research prototype that illustrates a privacy-preserving federated-learning workflow for collaborative lung-imaging analysis using clearly labeled simulated data.
+>
+> **Who this is for:** Developers and students learning about federated learning, medical-imaging interfaces and privacy-aware AI concepts.
+>
+> **Quick start:** Install the Node dependencies and run the Vite development server; the current interface uses mock data and is not a clinical diagnostic tool.
+>
+> **Explore:** Start with the features and workflow below, then follow the setup instructions before running the project.
+
+
 **FedMed AI** is a premium, professional, responsive web platform that demonstrates how hospitals can collaboratively improve lung cancer detection without sharing sensitive patient data.
 
 > **Research Prototype Disclaimer:** FedMed AI is an AI-assisted research prototype. It is not intended to replace professional medical diagnosis or clinical judgment. All results shown are simulated/demo data.
