@@ -6,6 +6,12 @@
 - **Source Code:** [GitHub Repository](https://github.com/muhil-amuthan/FedMed-AI)
 - **Portfolio:** [Muhil Amuthan Portfolio](https://muhil-dev.vercel.app)
 
+## 🔗 Project Links
+
+- **Live Demo:** Not publicly deployed yet. Use the local setup instructions in this README.
+- **Source Code:** [GitHub Repository](https://github.com/muhil-amuthan/FedMed-AI)
+- **Portfolio:** [Muhil Amuthan Portfolio](https://muhil-dev.vercel.app)
+
 > **In one minute:** A frontend research prototype that illustrates a privacy-preserving federated-learning workflow for collaborative lung-imaging analysis using clearly labeled simulated data.
 >
 > **Who this is for:** Developers and students learning about federated learning, medical-imaging interfaces and privacy-aware AI concepts.
