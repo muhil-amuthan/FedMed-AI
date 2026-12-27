@@ -65,6 +65,7 @@ function PublicLayout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <BrowserRouter>
+      <div role="note" className="bg-amber-100 text-amber-950 px-3 py-2 text-center text-sm font-medium">Educational simulation only. All institutions, results and metrics are illustrative; no clinical validation or hospital affiliation. Do not enter real patient information or credentials.</div>
       <Routes>
         <Route path="/" element={<PublicLayout><Home /></PublicLayout>} />
         <Route path="/login" element={<Login />} />
