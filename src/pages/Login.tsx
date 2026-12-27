@@ -33,8 +33,8 @@ export function Login() {
 
         <div className="max-w-[420px] mx-auto w-full py-12">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-            <h1 className="text-[28px] font-bold tracking-tight">Secure Healthcare AI Platform</h1>
-            <p className="mt-2 text-[14px] text-slate-600 dark:text-slate-400">Sign in to your hospital's federated learning node. Patient data stays local.</p>
+            <h1 className="text-[28px] font-bold tracking-tight">Healthcare AI Research Demo</h1>
+            <p className="mt-2 text-[14px] text-slate-600 dark:text-slate-400">Explore a simulated federated learning node. Do not enter actual hospital credentials.</p>
 
             <form onSubmit={handleLogin} className="mt-8 space-y-5">
               <div className="space-y-2">
@@ -98,7 +98,7 @@ export function Login() {
               <Card className="bg-white/5 border-white/10 p-4 text-white"><div className="text-[20px] font-bold">18%</div><div className="text-[11px] text-slate-400">Attack risk after DP</div></Card>
             </div>
           </div>
-          <div className="text-[12px] text-slate-400">Trusted by AIIMS, Tata Memorial, Apollo Hospitals • Demo data only</div>
+          <div className="text-[12px] text-slate-400">Illustrative hospital network • No institutional affiliation</div>
         </div>
       </div>
     </div>
