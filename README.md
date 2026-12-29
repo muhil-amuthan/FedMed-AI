@@ -1,162 +1,40 @@
-# FedMed AI — Privacy-Preserving Generative AI for Early Cancer Detection
+# FedMed AI
 
-## 🔗 Project Links
+A React and TypeScript prototype for exploring how hospitals might review lung scans and compare training rounds in a federated learning system.
 
-- **Live Demo:** Not publicly deployed yet. Use the local setup instructions in this README.
-- **Source Code:** [GitHub Repository](https://github.com/muhil-amuthan/FedMed-AI)
-- **Portfolio:** [Muhil Amuthan Portfolio](https://muhil-dev.vercel.app)
+> **Educational simulation.** All scan findings, model scores, hospital activity and privacy metrics come from demo data. Use fictional inputs only. The app cannot diagnose patients or verify that a privacy control works.
 
-## 🔗 Project Links
+## Start the demo
 
-- **Live Demo:** Not publicly deployed yet. Use the local setup instructions in this README.
-- **Source Code:** [GitHub Repository](https://github.com/muhil-amuthan/FedMed-AI)
-- **Portfolio:** [Muhil Amuthan Portfolio](https://muhil-dev.vercel.app)
-
-> **In one minute:** A frontend research prototype that illustrates a privacy-preserving federated-learning workflow for collaborative lung-imaging analysis using clearly labeled simulated data.
->
-> **Who this is for:** Developers and students learning about federated learning, medical-imaging interfaces and privacy-aware AI concepts.
->
-> **Quick start:** Install the Node dependencies and run the Vite development server; the current interface uses mock data and is not a clinical diagnostic tool.
->
-> **Explore:** Start with the features and workflow below, then follow the setup instructions before running the project.
-
-
-**FedMed AI** is a premium, professional, responsive web platform that demonstrates how hospitals can collaboratively improve lung cancer detection without sharing sensitive patient data.
-
-> **Research Prototype Disclaimer:** FedMed AI is an AI-assisted research prototype. It is not intended to replace professional medical diagnosis or clinical judgment. All results shown are simulated/demo data.
-
-## 🌟 Core Message
-**Better AI through collaboration, without sharing patient data.**
-
-## 🏗️ Architecture Highlights
-
-- **Federated Learning**: Hospitals train locally, share only encrypted model updates
-- **3D U-Net**: Lung nodule detection & segmentation from CT volumes
-- **Generative AI**: Structured, clinician-friendly diagnostic summaries
-- **Secure Aggregation**: Cryptographically combines encrypted updates
-- **Differential Privacy**: ε=2.3, δ=1e-5 — reduces membership inference risk 72% → 18%
-- **Multilingual Reporting**: EN, HI, TA support
-- **Privacy by Architecture**: Patient CT scans never leave the hospital
-
-## 🚀 Tech Stack
-
-- React 18 + TypeScript
-- Vite
-- Tailwind CSS
-- shadcn/ui (custom implementation)
-- Lucide React Icons
-- Recharts
-- Framer Motion
-- React Router v6
-
-## 📁 Project Structure
-
-```
-src/
-  components/
-    ui/ - Button, Card, Badge, Input, Toast
-    Navbar.tsx, Sidebar.tsx, StatCard.tsx, ScanViewer.tsx
-    NoduleCard.tsx, ReportCard.tsx, HospitalCard.tsx
-    FederatedNetwork.tsx, TrainingChart.tsx, AIChat.tsx
-  pages/
-    Home.tsx, Login.tsx, Dashboard.tsx, ScanAnalysis.tsx
-    Reports.tsx, FederatedLearning.tsx, Hospitals.tsx
-    Performance.tsx, Privacy.tsx, Datasets.tsx, Settings.tsx, Patients.tsx
-  services/
-    api.ts - Mock API abstraction ready for FastAPI
-    mockData.ts - Realistic simulated data
-  types/index.ts
-  lib/utils.ts
-  App.tsx, main.tsx, index.css
-```
-
-## 🖥️ Routes
-
-- `/` - Premium Landing Page (Hero, Problem/Solution, How it Works, Tech, Privacy, India Scale)
-- `/login` - Secure login with Demo Login
-- `/dashboard` - Clinical Overview (stats, charts, recent activity)
-- `/scan-analysis` - CT upload + local AI analysis + nodule results + AI report
-- `/reports` - AI-generated clinical summaries
-- `/federated-learning` - Network visualization, training rounds, aggregation status
-- `/hospitals` - 24 fictional hospitals with status, dataset size, accuracy
-- `/performance` - Federated vs Single-hospital metrics, ROC, radar
-- `/privacy` - Privacy by Architecture + Membership Inference Attack Simulation
-- `/datasets` - LIDC-IDRI, LUNA16, Hospital De-identified Pool
-- `/patients` - De-identified demo patient list
-- `/settings` - Hospital node config
-
-## 🔒 Privacy Guarantee
-
-```
-Traditional: Hospital → Patient Data → Central Server ⚠️
-FedMed AI:   Hospital → Local Training → Encrypted Update → Secure Aggregator ✓
-```
-
-- 100% Local Data Processing
-- Encrypted Model Updates
-- Differential Privacy ON
-- Audit logs
-- No raw CT transfer
-
-## 🧪 Demo Flow
-
-1. Landing Page → Launch Clinical Dashboard
-2. Upload CT Scan (DICOM/ZIP/NIfTI demo)
-3. Local AI Analysis (6 steps simulated)
-4. Nodule Detection (RUL 12.4mm high risk, LLL 6.8mm moderate)
-5. Malignancy Risk Score + AI Report
-6. Federated Learning Dashboard → Encrypted update → Global model 94.7%
-7. Privacy Center → Attack simulation toggle
-
-## 🛠️ Development
+Install Node.js and npm, then run the following commands.
 
 ```bash
-npm install
-npm run dev     # http://localhost:5173
-npm run build
-npm run preview
+git clone https://github.com/muhil-amuthan/FedMed-AI.git
+cd FedMed-AI
+npm ci
+npm run dev
 ```
 
-## 🔌 FastAPI Integration Ready
+Open http://localhost:5173/ and use the demo login. To check the production build, stop the development server and run `npm run build` followed by `npm run preview`.
 
-`src/services/api.ts` provides abstraction:
+## Walk through a case
 
-```ts
-GET /api/dashboard
-POST /api/scan/analyze
-GET /api/scans
-GET /api/federated/status
-GET /api/federated/rounds
-GET /api/hospitals
-GET /api/model/metrics
-GET /api/privacy
-POST /api/report/generate
-```
+| Step | Page | What to look for |
+| --- | --- | --- |
+| 1 | [Dashboard](src/pages/Dashboard.tsx) | Compare the recent scan list with the summary charts. |
+| 2 | [Scan analysis](src/pages/ScanAnalysis.tsx) | Follow a simulated scan through the progress display and inspect the example findings. |
+| 3 | [Reports](src/pages/Reports.tsx) | Review the example report and its relationship to the displayed findings. |
+| 4 | [Federated learning](src/pages/FederatedLearning.tsx) | Compare participating nodes, training rounds and aggregation status. |
+| 5 | [Performance](src/pages/Performance.tsx) and [privacy](src/pages/Privacy.tsx) | Explore the illustrative model comparisons and privacy settings. |
 
-Replace mock implementations with real fetch calls to `VITE_API_URL`.
+## Where the data comes from
 
-## 📊 Mock Data
+[App.tsx](src/App.tsx) defines the routes and dashboard layout. The views use [reusable components](src/components/) for scan images, hospital cards, training charts and the assistant. Tailwind CSS styles the interface and Recharts draws the charts.
 
-All data in `mockData.ts` is fictional and clearly labeled as demo/simulated:
-- 12 hospitals (AIIMS Delhi, Tata Memorial, etc - fictional demo)
-- 24 federated nodes
-- 1,284 total scans
-- 86 suspicious cases
-- Model accuracy 94.7% federated vs 87.9% single
-- Privacy ε=2.3
+The [service layer](src/services/api.ts) returns [mock data](src/services/mockData.ts) after short delays. A FastAPI backend, a trained diagnostic model and a distributed training service would require separate implementations. The login is part of the demonstration.
 
-## 🎨 Design Language
+## Development
 
-- Premium medical AI, clean, futuristic but trustworthy
-- Dark navy/blue/white, subtle cyan/teal accents
-- Rounded cards (2xl), soft shadows, excellent spacing
-- Glassmorphism minimal, no cartoon graphics
-- Fully responsive, dark/light, keyboard accessible
+To change a sample case, start in `src/services/mockData.ts` and check the [TypeScript definitions](src/types/index.ts). For a future API integration, keep the page components independent of the transport by connecting the methods in `src/services/api.ts` to the backend.
 
-## 🤖 AI Assistant
-
-Floating **FedMed Assistant** answers questions about federated learning, 3D U-Net, privacy architecture, etc. No medical diagnosis.
-
-## 📄 License
-
-Research prototype for educational purposes.
+[Portfolio](https://muhil-dev.vercel.app/)
